@@ -4,124 +4,134 @@
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MeteoHrouz - الطقس والإرشاد الفلاحي الذكي</title>
+  <title>MeteoHrouz - الطقس والإرشاد الفلاحي</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0d2214">
-  <link rel="stylesheet" href="https://cloudflare.com">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #0d2214; color: #ffffff; padding-bottom: 85px; overflow-x: hidden; }
-    .hero-olive-sun {
+    body { font-family: Tahoma, Arial, sans-serif; background: #0b1e12; color: #fff; padding-bottom: 80px; }
+
+    /* خلفية أشعة الشمس فوق الزيتون وتحتها الخضروات */
+    .scenic-hero {
       background:
-        radial-gradient(circle at 82% 15%, rgba(255, 224, 130, 0.55) 0%, rgba(255, 193, 7, 0.18) 32%, transparent 65%),
-        linear-gradient(to bottom, rgba(13, 34, 20, 0.25) 0%, rgba(13, 34, 20, 0.72) 72%, #0d2214 100%),
-        url('https://pexels.com') center/cover no-repeat;
+        radial-gradient(circle at 85% 12%, rgba(255, 238, 88, 0.85) 0%, rgba(255, 193, 7, 0.35) 22%, rgba(255, 193, 7, 0.05) 48%, transparent 70%),
+        linear-gradient(180deg, #1b4d2e 0%, #245c36 45%, #163d23 75%, #0b1e12 100%);
       padding: 15px 15px 0 15px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .lang-pills { background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255,255,255,0.28); border-radius: 22px; padding: 4px 8px; display: flex; gap: 4px; font-size: 12px; }
-    .lang-btn { background: none; border: none; color: #ffffff; cursor: pointer; padding: 3px 9px; border-radius: 14px; font-weight: bold; }
-    .lang-btn.active { background: #ffffff; color: #0d2214; }
-    .brand-logo { font-size: 22px; font-weight: 800; color: #69f0ae; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
-    .location-header { font-size: 18px; font-weight: bold; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
-    .alert-banner { background: rgba(27, 94, 32, 0.92); border: 1px solid #81c784; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: bold; margin: 0 auto 12px auto; max-width: 98%; }
-    .main-temp { font-size: 74px; font-weight: 800; line-height: 1; margin: 8px 0; direction: ltr; text-shadow: 0 4px 16px rgba(0,0,0,0.85); }
-    .weather-status { font-size: 20px; font-weight: 700; color: #69f0ae; margin-bottom: 5px; }
-    .min-max { font-size: 15px; margin-bottom: 16px; font-weight: bold; direction: ltr; }
-    .prayer-ticker-bar { background: #c62828; border-top: 1px solid #ff8a80; border-bottom: 1px solid #ff8a80; display: flex; align-items: center; overflow: hidden; height: 42px; margin: 0 -15px; }
-    .ticker-label { background: #8e0000; color: #ffffff; padding: 0 13px; height: 100%; display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; z-index: 3; white-space: nowrap; }
-    .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
-    .ticker-content { display: inline-block; white-space: nowrap; padding-right: 100%; animation: moveRTL 28s linear infinite; font-size: 14.5px; font-weight: 700; color: #ffffff; }
-    @keyframes moveRTL { 0% { transform: translateX(0%); } 100% { transform: translateX(100%); } }
-    .tab-content { display: none; padding: 14px 15px; }
-    .tab-content.active { display: block; }
-    .section-title { font-size: 16px; font-weight: bold; color: #69f0ae; margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; }
-    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .field-box { background: rgba(19, 48, 29, 0.92); border: 1px solid rgba(129, 199, 132, 0.38); border-radius: 13px; padding: 13px 10px; text-align: center; }
-    .field-box span { font-size: 12.5px; color: #c8e6c9; display: block; margin-bottom: 5px; }
-    .field-box b { font-size: 18px; color: #ffffff; direction: ltr; display: inline-block; }
-    .agri-veggie-card {
-      background:
-        linear-gradient(135deg, rgba(16, 48, 26, 0.88), rgba(24, 68, 36, 0.85)),
-        url('https://pexels.com') center/cover no-repeat;
-      border: 1px solid rgba(129, 199, 132, 0.38);
-      border-radius: 15px;
-      padding: 13px;
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-      margin-bottom: 16px;
+    .farm-strip {
+      background: linear-gradient(90deg, #1b5e20, #2e7d32, #388e3c, #2e7d32, #1b5e20);
+      border-top: 2px solid #81c784;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: #e8f5e9;
+      margin: 8px -15px 0 -15px;
+      letter-spacing: 2px;
     }
-    .agri-tips-list { flex: 1.45; display: flex; flex-direction: column; gap: 9px; }
-    .tip-item { background: rgba(0, 0, 0, 0.45); padding: 9px 10px; border-radius: 10px; border-right: 3px solid #69f0ae; }
-    .tip-item h4 { font-size: 13px; color: #a5d6a7; margin-bottom: 3px; }
-    .tip-item p { font-size: 12px; color: #ffffff; line-height: 1.45; }
-    .smart-cam-box { flex: 0.85; background: linear-gradient(145deg, #00c853, #1b5e20); border: 1px solid #b9f6ca; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; color: #ffffff; text-decoration: none; }
-    .smart-cam-box i { font-size: 28px; margin-bottom: 8px; }
-    .smart-cam-box span { font-size: 12px; font-weight: bold; line-height: 1.35; }
-    .forecast-list { display: flex; flex-direction: column; gap: 8px; }
-    .day-row { background: rgba(19, 48, 29, 0.92); border-radius: 11px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; border: 1px solid rgba(129, 199, 132, 0.38); cursor: pointer; }
-    .day-hint { font-size: 11px; color: #ffd54f; }
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
-    .modal-box { background: #13301d; border: 2px solid #69f0ae; border-radius: 16px; width: 100%; max-width: 370px; padding: 18px; text-align: center; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-    .modal-item { background: rgba(255,255,255,0.08); padding: 10px; border-radius: 10px; }
-    .modal-close { background: #4caf50; color: #ffffff; border: none; padding: 10px 28px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .crop-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .chip-btn { background: #1e4229; border: 1px solid #69f0ae; color: #ffffff; padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; }
-    .crop-detail-box { background: rgba(19, 48, 29, 0.92); border: 1px solid rgba(129, 199, 132, 0.38); border-radius: 13px; padding: 14px; font-size: 14px; line-height: 1.8; }
-    .radar-frame { width: 100%; height: 66vh; border-radius: 14px; border: none; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #08170d; border-top: 1px solid rgba(129, 199, 132, 0.28); display: flex; justify-content: space-around; padding: 10px 0; z-index: 1000; }
-    .nav-btn { display: flex; flex-direction: column; align-items: center; color: #8fa896; font-size: 12px; cursor: pointer; }
-    .nav-btn.active { color: #69f0ae; font-weight: bold; }
-    .nav-btn i { font-size: 19px; margin-bottom: 4px; }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .lang-pills { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 3px 6px; display: flex; gap: 3px; }
+    .lang-btn { background: none; border: none; color: #fff; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+    .lang-btn.active { background: #fff; color: #0b1e12; }
+    .brand { font-size: 21px; font-weight: bold; color: #69f0ae; }
+
+    .loc { font-size: 17px; font-weight: bold; margin-bottom: 8px; }
+    .alert-box { background: rgba(27, 94, 32, 0.9); border: 1px solid #81c784; padding: 8px; border-radius: 10px; font-size: 12.5px; margin-bottom: 10px; }
+    .temp-big { font-size: 68px; font-weight: bold; line-height: 1; direction: ltr; margin: 6px 0; }
+    .sky-lbl { font-size: 19px; color: #69f0ae; font-weight: bold; margin-bottom: 4px; }
+    .hl-lbl { font-size: 14px; color: #c8e6c9; direction: ltr; margin-bottom: 12px; }
+
+    /* شريط مواقيت الصلاة الأحمر المتحرك بالأبيض */
+    .red-ticker { background: #c62828; border-top: 1px solid #ff8a80; border-bottom: 1px solid #ff8a80; display: flex; align-items: center; height: 40px; margin: 0 -15px; overflow: hidden; }
+    .red-badge { background: #8e0000; color: #fff; padding: 0 10px; height: 100%; display: flex; align-items: center; font-size: 12.5px; font-weight: bold; white-space: nowrap; z-index: 2; }
+    .marquee-box { flex: 1; overflow: hidden; white-space: nowrap; }
+    .marquee-txt { display: inline-block; white-space: nowrap; padding-right: 100%; animation: slideRTL 25s linear infinite; font-size: 14px; font-weight: bold; color: #ffffff; }
+    @keyframes slideRTL { 0% { transform: translateX(0%); } 100% { transform: translateX(100%); } }
+
+    .page { display: none; padding: 14px; }
+    .page.active { display: block; }
+    .sec-t { font-size: 15.5px; font-weight: bold; color: #69f0ae; margin: 10px 0; display: flex; justify-content: space-between; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+    .box { background: #143320; border: 1px solid rgba(129,199,132,0.35); border-radius: 12px; padding: 11px; text-align: center; }
+    .box span { font-size: 12px; color: #c8e6c9; display: block; margin-bottom: 4px; }
+    .box b { font-size: 17px; direction: ltr; display: inline-block; }
+
+    .agri-box { background: linear-gradient(135deg, #163d24, #1f5230); border: 1px solid #66bb6a; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .cam-btn { display: block; background: #00c853; color: #fff; text-align: center; padding: 11px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; margin-bottom: 10px; }
+    .tip { background: rgba(0,0,0,0.3); padding: 8px 10px; border-radius: 8px; border-right: 3px solid #69f0ae; font-size: 12.5px; margin-bottom: 7px; line-height: 1.5; }
+
+    .week-list { display: flex; flex-direction: column; gap: 8px; }
+    .day-item { background: #143320; border: 1px solid rgba(129,199,132,0.35); border-radius: 11px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; }
+
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999; align-items: center; justify-content: center; padding: 18px; }
+    .modal-in { background: #143320; border: 2px solid #69f0ae; border-radius: 15px; width: 100%; max-width: 350px; padding: 16px; text-align: center; }
+    .close-b { background: #4caf50; color: #fff; border: none; padding: 9px 25px; border-radius: 8px; font-weight: bold; margin-top: 12px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { background: #1b472b; border: 1px solid #69f0ae; color: #fff; padding: 6px 11px; border-radius: 18px; font-size: 13px; }
+
+    .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #07140c; border-top: 1px solid rgba(129,199,132,0.3); display: flex; justify-content: space-around; padding: 9px 0; z-index: 500; }
+    .nav-i { text-align: center; color: #8fa896; font-size: 12px; }
+    .nav-i.active { color: #69f0ae; font-weight: bold; }
   </style>
 </head>
 <body class="notranslate">
-  <div id="home" class="tab-content active" style="padding:0;">
-    <div class="hero-olive-sun">
+
+  <div id="p-home" class="page active" style="padding:0;">
+    <div class="scenic-hero">
       <div class="top-bar">
         <div class="lang-pills">
-          <button class="lang-btn active" onclick="setLang('ar', this)">AR</button>
-          <button class="lang-btn" onclick="setLang('tn', this)">تونسي</button>
-          <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
-          <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+          <button class="lang-btn active" onclick="chLang('ar',this)">AR</button>
+          <button class="lang-btn" onclick="chLang('tn',this)">تونسي</button>
+          <button class="lang-btn" onclick="chLang('fr',this)">FR</button>
+          <button class="lang-btn" onclick="chLang('en',this)">EN</button>
         </div>
-        <div class="brand-logo">MeteoHrouz 🌿</div>
+        <div class="brand">MeteoHrouz ☀️🌿</div>
       </div>
-      <div class="location-header">📍 ولاية سيدي بوزيد - معتمدية الرقاب</div>
-      <div class="alert-banner">✅ الحالة الجوية مستقرة ولا توجد تنبيهات طارئة</div>
-      <div class="main-temp" id="temp-now">15°C</div>
-      <div class="weather-status">صافي ومعتدل 🌤️</div>
-      <div class="min-max" id="temp-range">19°C ↑ / 10°C ↓</div>
-      <div class="prayer-ticker-bar">
-        <div class="ticker-label" id="lbl-prayer"><i class="fas fa-mosque"></i> مواقيت الصلاة</div>
-        <div class="ticker-track">
-          <div class="ticker-content">الفجر: 05:38  •  الشروق: 07:06  •  الظهر: 12:12  •  العصر: 14:56  •  المغرب: 17:17  •  العشاء: 18:45  ⚠️  مراقبة جوية نشطة: لا توجد أمطار غزيرة مسجلة حالياً  •  MeteoHrouz 🌿</div>
+
+      <div class="loc">📍 ولاية سيدي بوزيد - معتمدية الرقاب</div>
+      <div class="alert-box" id="al-txt">✅ الحالة الجوية مستقرة ولا توجد تنبيهات أمطار أو زلازل</div>
+      <div class="temp-big" id="t-now">15°C</div>
+      <div class="sky-lbl">صافي ومشمس ☀️</div>
+      <div class="hl-lbl" id="t-hl">19°C ↑ / 10°C ↓</div>
+
+      <div class="farm-strip">☀️ 🌳🫒🌳🫒 حقل الزيتون 🫒🌳🫒🌳 • 🥬🍅🌶️🥔 الخضروات المروية 🍉🥬🍅</div>
+
+      <div class="red-ticker">
+        <div class="red-badge">🕌 مواقيت الصلاة</div>
+        <div class="marquee-box">
+          <div class="marquee-txt">الفجر: 05:38  •  الشروق: 07:06  •  الظهر: 12:12  •  العصر: 14:56  •  المغرب: 17:17  •  العشاء: 18:45  ⚠️  تنبيه جوي: الأجواء مستقرة ومناسبة للعمل الفلاحي  •  MeteoHrouz 🌿</div>
         </div>
       </div>
     </div>
 
-    <div style="padding: 15px;">
-      <div class="section-title">
-        <span id="lbl-field">🌱 حالة الحقل والمناخ اليوم</span>
-        <span style="font-size:12px; color:#a5d6a7;">2026-11-28</span>
-      </div>
-      <div class="field-grid">
-        <div class="field-box"><span id="lbl-soil">حرارة التربة التقديرية</span><b id="soil-temp">13°C</b></div>
-        <div class="field-box"><span id="lbl-et0">التبخر المرجعي (ET0)</span><b>3.2 mm</b></div>
-        <div class="field-box"><span id="lbl-wind">💨 سرعة الرياح</span><b id="wind-val">14 km/h</b></div>
-        <div class="field-box"><span id="lbl-hum">💧 الرطوبة النسبية</span><b>54%</b></div>
+    <div style="padding:14px;">
+      <div class="sec-t"><span>🌱 حالة الحقل والمناخ اليوم</span><span>2026-11-28</span></div>
+      <div class="grid2">
+        <div class="box"><span>حرارة التربة</span><b id="s-tmp">13°C</b></div>
+        <div class="box"><span>التبخر (ET0)</span><b>3.2 mm</b></div>
+        <div class="box"><span>💨 سرعة الريح</span><b id="w-spd">14 km/h</b></div>
+        <div class="box"><span>💧 الرطوبة</span><b>54%</b></div>
       </div>
 
-      <div class="section-title"><span id="lbl-smart-agri">🚜 إرشاد فلاحي ذكي (الأشجار والخضروات)</span></div>
-      <div class="agri-veggie-card">
-        <div class="agri-tips-list">
-          <div class="tip-item"><h4>🫒 الأشجار المثمرة والزيتون</h4><p>الظروف ممتازة للرش؛ الري الموصى به للزيتون حوالي 55 لتر/شجرة.</p></div>
-          <div class="tip-item"><h4>🥬 الخضروات والمحاصيل</h4><p>نسبة التبخر التقديرية 3.2 مم؛ يُفضل الري في الصباح الباكر أو عند الغروب.</p></div>
-        </div>
-        <a href="https://google.com" target="_blank" class="smart-cam-box"><i class="fas fa-camera"></i><span>كاميرا الإرشاد الفلاحي الذكية</span></a>
+      <div class="sec-t"><span>🚜 الإرشاد الفلاحي الذكي</span></div>
+      <div class="agri-box">
+        <a href="https://google.com" target="_blank" class="cam-btn">📷 كاميرا الإرشاد الفلاحي الذكية (فحص الأوراق)</a>
+        <div class="tip">🫒 <b>الأشجار والزيتون:</b> الجو ممتاز للرش الوقائي؛ الري الموصى به 55 لتر/شجرة.</div>
+        <div class="tip" style="margin-bottom:0;">🥬 <b>الخضروات:</b> التبخر 3.2 مم؛ يُفضل السقي في الصباح الباكر أو عند الغروب.</div>
       </div>
 
-      <div class="section-title"><span>📅 توقعات الأسبوع (اضغط على اليوم للتفاصيل)</span></div>
+      <div class="sec-t"><span>📅 توقعات الأسبوع (اضغط على اليوم للتفاصيل)</span></div>
+      <div class="week-list">
+        <div class="day-item" onclick="det('اليوم','19°C / 10°C','14 km/h','54%','0 mm','✅ طقس مثالي للرش والعمل الفلاحي.')"><div><b>اليوم</b> 🌤️</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>19°</b> / 10°</div></div>
+        <div class="day-item" onclick="det('الأحد','20°C / 11°C','12 km/h','50%','0 mm','✅ سماء صافية ومناسبة للتقليم.')"><div><b>الأحد</b> ☀️</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>20°</b> / 11°</div></div>
+        <div class="day-item" onclick="det('الإثنين','18°C / 9°C','22 km/h','68%','1.5 mm','🌧️ زخات مطر خفيفة؛ أجّل الرش.')"><div><b>الإثنين</b> ⛅</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>18°</b> / 9°</div></div>
+        <div class="day-item" onclick="det('الثلاثاء','19°C / 10°C','15 km/h','55%','0 mm','✅ استقرار جوي ومناسب للري.')"><div><b>الثلاثاء</b> ☀️</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>19°</b> / 10°</div></div>
+        <div class="day-item" onclick="det('الأربعاء','21°C / 11°C','11 km/h','48%','0 mm','✅ ارتفاع طفيف في الحرارة.')"><div><b>الأربعاء</b> 🌤️</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>21°</b> / 11°</div></div>
+        <div class="day-item" onclick="det('الخميس','17°C / 8°C','26 km/h','72%','2.0 mm','🌧️ أمطار متفرقة ورياح نشطة.')"><div><b>الخميس</b> ⛅</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>17°</b> / 8°</div></div>
+        <div class="day-item" onclick="det('الجمعة','18°C / 9°C','13 km/h','52%','0 mm','✅ أجواء معتدلة ومستقرة.')"><div><b>الجمعة</b> ☀️</div><div style="color:#ffd54f;font-size:11px;">التفاصيل ℹ️</div><div style="direction:ltr;"><b>18°</b> / 9°</div></div>
+      </div>
+    </div>
