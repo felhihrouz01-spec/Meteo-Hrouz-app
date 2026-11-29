@@ -3,73 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeteoHrouz</title>
+    <title>MeteoHrouz | تطبيق الطقس والفلاحة</title>
+    <!-- استدعاء خط عربي جميل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* --- الإعدادات العامة --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Cairo', sans-serif;
         }
 
         body {
-            background-color: #0b1a14;
+            background-color: #000;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            overflow: hidden;
         }
 
-        /* --- هيكل التطبيق --- */
+        /* هيكل التطبيق */
         .app-container {
             width: 100%;
             max-width: 400px;
             height: 850px;
-            background: linear-gradient(to bottom, #2b5876 0%, #4e4376 100%);
+            /* الخلفية الحقيقية: شمس، ضباب، وخضرة */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
             position: relative;
             border-radius: 40px;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
             display: flex;
             flex-direction: column;
         }
 
-        /* --- شعاع الشمس (الخلفية) --- */
-        .sun-rays {
-            position: absolute;
-            top: -50%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 223, 128, 0.4) 0%, transparent 60%);
-            animation: pulseSun 6s infinite alternate;
-            z-index: 1;
-        }
-
-        @keyframes pulseSun {
-            0% { transform: translateX(-50%) scale(1); opacity: 0.6; }
-            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
-        }
-
-        /* --- الأشجار والخضرة (التحت) --- */
-        .landscape {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 40%;
-            background: url('https://www.transparenttextures.com/patterns/grass.png'), linear-gradient(to top, #1e4d2b, #2e8b57);
-            background-blend-mode: multiply;
-            border-top-left-radius: 50% 20%;
-            border-top-right-radius: 50% 20%;
-            z-index: 1;
-            box-shadow: inset 0 20px 30px rgba(0,0,0,0.3);
-        }
-
-        /* --- المحتوى (فوق الخلفية) --- */
+        /* المحتوى */
         .content {
             position: relative;
             z-index: 10;
@@ -77,176 +49,319 @@
             flex-direction: column;
             height: 100%;
             padding: 20px;
+            padding-top: 40px;
         }
 
-        /* --- الهيدر --- */
+        /* الهيدر */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             color: white;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        .location-dropdown {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #a8e6cf;
+            font-size: 22px;
+            font-weight: 800;
+            color: #2ecc71; /* لون أخضر */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
 
         .lang-switch {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 12px;
+            color: #ddd;
+            display: flex;
+            gap: 5px;
         }
 
-        /* --- كارت الطقس (زجاجي) --- */
-        .weather-card {
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 20px;
-            color: white;
+        /* كارت الطقس */
+        .weather-main {
             text-align: center;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            color: white;
+            margin-top: 10px;
             margin-bottom: 20px;
         }
 
-        .weather-card .temp {
-            font-size: 70px;
-            font-weight: bold;
-            margin: 10px 0;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        .weather-main h2 {
+            font-size: 16px;
+            font-weight: 600;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
         }
 
-        /* --- شريط مواقيت الصلاة المتحرك --- */
-        .prayer-ticker-container {
-            background: #c0392b; /* لون أحمر */
-            border-radius: 10px;
+        .weather-main .temp {
+            font-size: 90px;
+            font-weight: 800;
+            line-height: 1;
+            margin: 10px 0;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.6);
+        }
+
+        .weather-main p {
+            font-size: 16px;
+            color: #2ecc71;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* شريط مواقيت الصلاة (تلفزيوني) */
+        .prayer-ticker {
+            background: #e74c3c; /* أحمر */
+            border-radius: 5px;
             overflow: hidden;
             white-space: nowrap;
-            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
-            border: 1px solid #e74c3c;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
             margin-bottom: 20px;
-            position: relative;
+            display: flex;
+            align-items: center;
         }
 
-        .prayer-ticker-text {
-            display: inline-block;
-            color: white; /* خط أبيض */
-            font-size: 16px;
+        .ticker-label {
+            background: #c0392b;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
             font-weight: bold;
-            padding: 12px 0;
-            animation: marquee 15s linear infinite;
+            z-index: 2;
+            white-space: nowrap;
         }
 
-        /* الأنميشن متاع الشريط */
+        .ticker-content {
+            display: inline-block;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 0;
+            animation: marquee 20s linear infinite;
+        }
+
         @keyframes marquee {
             0% { transform: translateX(100%); }
             100% { transform: translateX(-100%); }
         }
 
-        /* --- كارت الفلاحة --- */
+        /* كارت إرشاد فلاحي */
         .agri-card {
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(10, 30, 20, 0.85);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
             border-radius: 20px;
             padding: 15px;
             color: white;
             flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .agri-card h3 {
+        .agri-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .agri-header h3 {
             font-size: 16px;
-            margin-bottom: 10px;
+            color: #2ecc71;
             display: flex;
             align-items: center;
+            gap: 8px;
+        }
+
+        .agri-body {
+            display: flex;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        /* النصائح */
+        .tips {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
             gap: 10px;
         }
 
-        .agri-item {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+        .tip-item {
+            background: rgba(255, 255, 255, 0.05);
             padding: 10px;
-            margin-bottom: 10px;
-            font-size: 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            border-right: 3px solid #2ecc71;
+            line-height: 1.6;
         }
 
-        /* --- شريط التنقل السفلي --- */
+        .tip-item strong {
+            color: #a8e6cf;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 12px;
+        }
+
+        /* زر الكاميرا الكبير */
+        .camera-btn {
+            width: 110px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .camera-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .camera-btn i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .camera-btn span {
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* شريط التنقل السفلي */
         .bottom-nav {
             display: flex;
             justify-content: space-around;
-            padding: 15px 0;
-            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 10px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
             border-radius: 20px;
-            color: #a8e6cf;
-            margin-top: 10px;
+            color: #666;
+            margin-top: 15px;
         }
         
         .nav-item {
-            font-size: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 18px;
             cursor: pointer;
             transition: 0.3s;
         }
-        .nav-item:hover { transform: scale(1.2); color: white; }
+
+        .nav-item span {
+            font-size: 10px;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: #2ecc71;
+        }
     </style>
 </head>
 <body>
 
     <div class="app-container">
-        <!-- خلفية الشمس -->
-        <div class="sun-rays"></div>
-        <!-- خلفية الخضرة -->
-        <div class="landscape"></div>
-
         <div class="content">
             <!-- الهيدر -->
             <div class="header">
-                <div class="lang-switch">AR | FR | EN</div>
+                <div class="location-dropdown">
+                    <span>الرقاب الشرقية، تونس</span>
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </div>
                 <div class="logo">MeteoHrouz</div>
             </div>
+            <div class="lang-switch" style="justify-content: flex-end; margin-bottom: 10px;">
+                AR | FR | EN
+            </div>
 
-            <!-- كارت الطقس -->
-            <div class="weather-card">
+            <!-- معلومات الطقس -->
+            <div class="weather-main">
                 <h2>ولاية سيدي بوزيد - معتمدية الرقاب</h2>
                 <div class="temp">21°C</div>
-                <p>غائم تماماً 🌤️</p>
-                <p style="font-size: 12px; margin-top: 5px;">21°C ↑ / 14°C ↓</p>
+                <p><i class="fas fa-cloud"></i> غائم تماماً</p>
+                <p style="font-size: 12px; color: #ccc; margin-top: 5px;">21°C ↑ / 14°C ↓</p>
             </div>
 
-            <!-- شريط مواقيت الصلاة المتحرك -->
-            <div class="prayer-ticker-container">
-                <div class="prayer-ticker-text">
-                    🌙 الفجر 05:32 &nbsp;&nbsp;|&nbsp;&nbsp; ☀️ الشروق 07:01 &nbsp;&nbsp;|&nbsp;&nbsp; 🕌 الظهر 12:15 &nbsp;&nbsp;|&nbsp;&nbsp; 🕌 العصر 14:52 &nbsp;&nbsp;|&nbsp;&nbsp; 🌅 المغرب 17:12 &nbsp;&nbsp;|&nbsp;&nbsp; 🌙 العشاء 18:38
+            <!-- شريط مواقيت الصلاة -->
+            <div class="prayer-ticker">
+                <div class="ticker-label"><i class="fas fa-mosque"></i> الصلاة</div>
+                <div class="ticker-content">
+                    &nbsp;&nbsp; 🌙 الفجر 05:32 &nbsp; | &nbsp; ☀️ الشروق 07:01 &nbsp; | &nbsp; 🕌 الظهر 12:15 &nbsp; | &nbsp; 🕌 العصر 14:52 &nbsp; | &nbsp; 🌅 المغرب 17:12 &nbsp; | &nbsp; 🌙 العشاء 18:38 &nbsp;&nbsp; (يرجى مراجعة التوقيت محلياً)
                 </div>
             </div>
 
-            <!-- كارت الفلاحة -->
+            <!-- كارت الفلاحة والكاميرا -->
             <div class="agri-card">
-                <h3>🌿 إرشاد فلاحي ذكي</h3>
-                <div class="agri-item">
-                    <strong>الأشجار المثمرة والزيتون:</strong> نصائح: تسقية الأشجار والحوام في الطابة.
+                <div class="agri-header">
+                    <h3><i class="fas fa-leaf"></i> إرشاد فلاحي ذكي</h3>
                 </div>
-                <div class="agri-item">
-                    <strong>الخضروات والري:</strong> نصائح: الحفر على الحصية.
+                
+                <div class="agri-body">
+                    <!-- النصائح -->
+                    <div class="tips">
+                        <div class="tip-item">
+                            <strong>🌳 الأشجار المثمرة والزيتون:</strong>
+                            نصائح: تسقية الأشجار والحوام في الطابة.
+                        </div>
+                        <div class="tip-item">
+                            <strong>🥦 الخضروات والري:</strong>
+                            نصائح: الحفر على الحصية.
+                        </div>
+                    </div>
+
+                    <!-- زر الكاميرا -->
+                    <div class="camera-btn" onclick="openCamera()">
+                        <i class="fas fa-camera"></i>
+                        <span>كاميرا الإرشاد<br>الفلاحي الذكي</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- شريط التنقل -->
+            <!-- شريط التنقل السفلي -->
             <div class="bottom-nav">
-                <div class="nav-item">🏠</div>
-                <div class="nav-item">📡</div>
-                <div class="nav-item">🌱</div>
-                <div class="nav-item">⚙️</div>
+                <div class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-satellite-dish"></i>
+                    <span>الرادار</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-seedling"></i>
+                    <span>الإرشاد</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </div>
             </div>
         </div>
     </div>
 
+    <script>
+        // دالة تجريبية باش تخدم زر الكاميرا
+        function openCamera() {
+            alert("📸 جاري فتح كاميرا الإرشاد الفلاحي الذكي... (تقدر تبرمجها هنا في المستقبل)");
+        }
+    </script>
 </body>
-  </html>
+                </html>
