@@ -1,378 +1,252 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeteoHrouz - طقس الحروز ومواقيت الصلاة</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
-      --card-bg: rgba(255, 255, 255, 0.12);
-      --card-border: rgba(255, 255, 255, 0.2);
-      --accent: #38bdf8;
-      --gold: #fbbf24;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoHrouz</title>
+    <style>
+        /* --- الإعدادات العامة --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+        body {
+            background-color: #0b1a14;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
 
-    body {
-      background: var(--bg-gradient);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 20px 15px;
-    }
+        /* --- هيكل التطبيق --- */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            height: 850px;
+            background: linear-gradient(to bottom, #2b5876 0%, #4e4376 100%);
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
 
-    .app-container {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+        /* --- شعاع الشمس (الخلفية) --- */
+        .sun-rays {
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 223, 128, 0.4) 0%, transparent 60%);
+            animation: pulseSun 6s infinite alternate;
+            z-index: 1;
+        }
 
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 5px;
-    }
+        @keyframes pulseSun {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+        }
 
-    .header h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(to left, #fff, #7dd3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+        /* --- الأشجار والخضرة (التحت) --- */
+        .landscape {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: url('https://www.transparenttextures.com/patterns/grass.png'), linear-gradient(to top, #1e4d2b, #2e8b57);
+            background-blend-mode: multiply;
+            border-top-left-radius: 50% 20%;
+            border-top-right-radius: 50% 20%;
+            z-index: 1;
+            box-shadow: inset 0 20px 30px rgba(0,0,0,0.3);
+        }
 
-    .location-badge {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      backdrop-filter: blur(10px);
-    }
+        /* --- المحتوى (فوق الخلفية) --- */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 20px;
+        }
 
-    /* Glass Card */
-    .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 22px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    }
+        /* --- الهيدر --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
 
-    /* Current Weather */
-    .current-weather {
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #a8e6cf;
+        }
 
-    .weather-icon-main {
-      font-size: 4rem;
-      margin-bottom: 5px;
-      filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.2));
-    }
+        .lang-switch {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
 
-    .temp-main {
-      font-size: 4.2rem;
-      font-weight: 800;
-      line-height: 1;
-      margin: 5px 0;
-    }
+        /* --- كارت الطقس (زجاجي) --- */
+        .weather-card {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
 
-    .weather-desc {
-      font-size: 1.2rem;
-      color: #e0f2fe;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
+        .weather-card .temp {
+            font-size: 70px;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
 
-    .current-meta {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 12px;
-    }
+        /* --- شريط مواقيت الصلاة المتحرك --- */
+        .prayer-ticker-container {
+            background: #c0392b; /* لون أحمر */
+            border-radius: 10px;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+            border: 1px solid #e74c3c;
+            margin-bottom: 20px;
+            position: relative;
+        }
 
-    /* Prayer Times */
-    .section-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+        .prayer-ticker-text {
+            display: inline-block;
+            color: white; /* خط أبيض */
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 0;
+            animation: marquee 15s linear infinite;
+        }
 
-    .prayer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+        /* الأنميشن متاع الشريط */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
 
-    .prayer-item {
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      transition: transform 0.2s;
-    }
+        /* --- كارت الفلاحة --- */
+        .agri-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 15px;
+            color: white;
+            flex-grow: 1;
+        }
 
-    .prayer-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
+        .agri-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-    .prayer-name {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: block;
-    }
+        .agri-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
 
-    .prayer-time {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    /* Weekly Forecast */
-    .forecast-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .forecast-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.3);
-      border: 1px solid transparent;
-      padding: 12px 16px;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .forecast-row:hover, .forecast-row.active {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--accent);
-      transform: scale(1.01);
-    }
-
-    .day-name {
-      font-weight: 700;
-      width: 95px;
-      font-size: 0.95rem;
-    }
-
-    .day-icon {
-      font-size: 1.4rem;
-    }
-
-    .day-temps {
-      display: flex;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .temp-max { color: #fff; }
-    .temp-min { color: #94a3b8; }
-
-    /* Modal / Details Drawer */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.75);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .modal-card {
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid var(--accent);
-      border-radius: 24px;
-      width: 100%;
-      max-width: 400px;
-      padding: 24px;
-      position: relative;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: rgba(255,255,255,0.1);
-      border: none;
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .detail-box {
-      background: rgba(255,255,255,0.06);
-      padding: 14px;
-      border-radius: 16px;
-      text-align: center;
-    }
-
-    .detail-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .detail-val {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-  </style>
+        /* --- شريط التنقل السفلي --- */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            color: #a8e6cf;
+            margin-top: 10px;
+        }
+        
+        .nav-item {
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-item:hover { transform: scale(1.2); color: white; }
+    </style>
 </head>
 <body>
 
-<div class="app-container">
-  <!-- Header -->
-  <header class="header">
-    <h1>MeteoHrouz</h1>
-    <span class="location-badge">📍 الحروز، الرقاب</span>
-  </header>
+    <div class="app-container">
+        <!-- خلفية الشمس -->
+        <div class="sun-rays"></div>
+        <!-- خلفية الخضرة -->
+        <div class="landscape"></div>
 
-  <!-- Current Weather Card -->
-  <section class="glass-card current-weather">
-    <div class="weather-icon-main" id="currentIcon">☀️</div>
-    <div class="temp-main" id="currentTemp">--°</div>
-    <div class="weather-desc" id="currentDesc">جاري تحميل الطقس...</div>
-    <div class="current-meta">
-      <span>💧 الرطوبة: <strong id="currentHumidity">--%</strong></span>
-      <span>💨 الرياح: <strong id="currentWind">-- كم/س</strong></span>
+        <div class="content">
+            <!-- الهيدر -->
+            <div class="header">
+                <div class="lang-switch">AR | FR | EN</div>
+                <div class="logo">MeteoHrouz</div>
+            </div>
+
+            <!-- كارت الطقس -->
+            <div class="weather-card">
+                <h2>ولاية سيدي بوزيد - معتمدية الرقاب</h2>
+                <div class="temp">21°C</div>
+                <p>غائم تماماً 🌤️</p>
+                <p style="font-size: 12px; margin-top: 5px;">21°C ↑ / 14°C ↓</p>
+            </div>
+
+            <!-- شريط مواقيت الصلاة المتحرك -->
+            <div class="prayer-ticker-container">
+                <div class="prayer-ticker-text">
+                    🌙 الفجر 05:32 &nbsp;&nbsp;|&nbsp;&nbsp; ☀️ الشروق 07:01 &nbsp;&nbsp;|&nbsp;&nbsp; 🕌 الظهر 12:15 &nbsp;&nbsp;|&nbsp;&nbsp; 🕌 العصر 14:52 &nbsp;&nbsp;|&nbsp;&nbsp; 🌅 المغرب 17:12 &nbsp;&nbsp;|&nbsp;&nbsp; 🌙 العشاء 18:38
+                </div>
+            </div>
+
+            <!-- كارت الفلاحة -->
+            <div class="agri-card">
+                <h3>🌿 إرشاد فلاحي ذكي</h3>
+                <div class="agri-item">
+                    <strong>الأشجار المثمرة والزيتون:</strong> نصائح: تسقية الأشجار والحوام في الطابة.
+                </div>
+                <div class="agri-item">
+                    <strong>الخضروات والري:</strong> نصائح: الحفر على الحصية.
+                </div>
+            </div>
+
+            <!-- شريط التنقل -->
+            <div class="bottom-nav">
+                <div class="nav-item">🏠</div>
+                <div class="nav-item">📡</div>
+                <div class="nav-item">🌱</div>
+                <div class="nav-item">⚙️</div>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- Prayer Times Card -->
-  <section class="glass-card">
-    <div class="section-title">
-      <span>🕌 مواقيت الصلاة اليوم</span>
-      <span style="font-size: 0.8rem; color: var(--text-muted);" id="todayDate"></span>
-    </div>
-    <div class="prayer-grid" id="prayerGrid">
-      <div class="prayer-item"><span class="prayer-name">الفجر</span><span class="prayer-time" id="fajr">--:--</span></div>
-      <div class="prayer-item"><span class="prayer-name">الشروق</span><span class="prayer-time" id="sunrise">--:--</span></div>
-      <div class="prayer-item"><span class="prayer-name">الظهر</span><span class="prayer-time" id="dhuhr">--:--</span></div>
-      <div class="prayer-item"><span class="prayer-name">العصر</span><span class="prayer-time" id="asr">--:--</span></div>
-      <div class="prayer-item"><span class="prayer-name">المغرب</span><span class="prayer-time" id="maghrib">--:--</span></div>
-      <div class="prayer-item"><span class="prayer-name">العشاء</span><span class="prayer-time" id="isha">--:--</span></div>
-    </div>
-  </section>
-
-  <!-- Weekly Forecast Card -->
-  <section class="glass-card">
-    <div class="section-title">
-      <span>📅 توقعات الأسبوع</span>
-      <span style="font-size: 0.78rem; color: var(--accent);">اضغط للتفاصيل</span>
-    </div>
-    <div class="forecast-list" id="forecastList"></div>
-  </section>
-</div>
-
-<!-- Day Details Modal -->
-<div class="modal-overlay" id="detailsModal" onclick="closeModal(event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <button class="close-btn" onclick="closeModal()">×</button>
-    <h3 id="modalTitle" style="font-size: 1.3rem; color: #fff;">تفاصيل اليوم</h3>
-    <p id="modalDesc" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;"></p>
-    <div class="details-grid">
-      <div class="detail-box">
-        <div class="detail-label">🌡️ الحرارة (القصوى / الدنيا)</div>
-        <div class="detail-val" id="modalTemp">--</div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">💧 الرطوبة النسبية</div>
-        <div class="detail-val" id="modalHumidity">--</div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">🌧️ كمية المطر</div>
-        <div class="detail-val" id="modalRain">--</div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">💨 سرعة الريح</div>
-        <div class="detail-val" id="modalWind">--</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  // إحداثيات الحروز - الرقاب (ولاية سيدي بوزيد)
-  const LAT = 34.859;
-  const LON = 9.786;
-
-  const weatherCodes = {
-    0: { text: "سماء صافية", icon: "☀️" },
-    1: { text: "صافي غالباً", icon: "🌤️" },
-    2: { text: "غائم جزئياً", icon: "⛅" },
-    3: { text: "غائم تماماً", icon: "☁️" },
-    45: { text: "ضباب", icon: "🌫️" },
-    48: { text: "ضباب كثيف", icon: "🌫️" },
-    51: { text: "رذاذ خفيف", icon: "🌦️" },
-    61: { text: "أمطار خفيفة", icon: "🌧️" },
-    63: { text: "أمطار متوسطة", icon: "🌧️" },
-    65: { text: "أمطار غزيرة", icon: "⛈️" },
-    80: { text: "زخات مطرية", icon: "🌦️" },
-    95: { text: "عواصف رعدية", icon: "⛈️" }
-  };
-
-  function getWeatherInfo(code) {
-    return weatherCodes[code] || { text: "طقس معتدل", icon: "🌤️" };
-  }
-
-  let weeklyData = [];
-
+</body>
+  </html>
