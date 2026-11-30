@@ -6,9 +6,9 @@
 <title>MeteoHrouz - طقس الحروز</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
-  body { background-color: #0b1611; color: #ffffff; padding-bottom: 75px; }
-  .app { max-width: 440px; margin: auto; background-color: #13261e; min-height: 100vh; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
+  body { background-color: #0b1611; color: #ffffff; padding-bottom: 85px; }
+  .app { max-width: 440px; margin: auto; background-color: #13261e; min-height: 100vh; padding-top: 36px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
   .langs { background: #1c362b; padding: 4px 8px; border-radius: 20px; font-size: 12px; display: flex; gap: 4px; align-items: center; }
   .langs button { background: none; border: none; color: #b7c9c0; padding: 2px 7px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
   .langs button.active { background: #ffffff; color: #0e1c16; }
@@ -17,15 +17,31 @@
   .loc-box select { background: transparent; border: none; color: #fff; font-size: 16px; font-weight: bold; text-align: center; outline: none; }
   .loc-box select option { background: #13261e; color: #fff; }
   .alert-bar { margin: 8px 14px; background: #6b1d1d; border: 1px solid #b33939; padding: 8px 10px; border-radius: 10px; text-align: center; font-size: 13px; }
+
+  /* بطاقة الطقس بخلفية أشعة الشمس والتلال والأشجار الخضراء المدمجة */
   .hero {
-    margin: 10px 14px; border-radius: 18px; padding: 18px 10px 12px; text-align: center;
-    background: linear-gradient(180deg, rgba(16,32,24,0.4), rgba(12,24,18,0.88)),
-                url('https://unsplash.com') center/cover;
+    position: relative;
+    margin: 10px 14px;
+    border-radius: 18px;
+    padding: 18px 10px 12px;
+    text-align: center;
+    overflow: hidden;
     border: 1px solid #2ecc71;
+    background: linear-gradient(180deg, #1e4d3b 0%, #2d6a4f 48%, #1b4332 100%);
   }
-  .temp { font-size: 62px; font-weight: bold; line-height: 1.1; text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
-  .desc { font-size: 19px; margin: 4px 0; font-weight: bold; }
-  .minmax { font-size: 15px; color: #a7f3d0; margin-bottom: 12px; font-weight: bold; }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .temp { font-size: 62px; font-weight: bold; line-height: 1.1; text-shadow: 0 3px 12px rgba(0,0,0,0.65); }
+  .desc { font-size: 19px; margin: 4px 0; font-weight: bold; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+  .minmax { font-size: 15px; color: #d8f3dc; margin-bottom: 12px; font-weight: bold; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+
   .ticker-box { background: rgba(10,20,16,0.92); border: 1px solid #2ecc71; border-radius: 10px; height: 36px; display: flex; align-items: center; overflow: hidden; }
   .ticker-title { background: #2ecc71; color: #07130d; font-weight: bold; font-size: 12px; padding: 0 10px; height: 100%; display: flex; align-items: center; white-space: nowrap; z-index: 2; }
   .ticker-view { flex: 1; overflow: hidden; direction: ltr; display: flex; align-items: center; }
@@ -34,6 +50,7 @@
   .ticker-item { direction: rtl; white-space: nowrap; padding: 0 16px; font-size: 13px; font-weight: bold; color: #fff; }
   .ticker-item b { color: #6ee7b7; }
   @keyframes moveRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+
   .sec { padding: 12px 14px; }
   .sec-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
   .grid2 { display: flex; gap: 10px; }
@@ -44,9 +61,9 @@
   .cam-card { flex: 1; background: #1f3f30; border: 1px solid #2ecc71; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
   .tab { display: none; }
   .tab.active { display: block; }
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 440px; margin: auto; background: #0a1410; border-top: 1px solid #274939; display: flex; justify-content: space-around; padding: 8px 0; text-align: center; font-size: 12px; z-index: 20; }
-  .nav-btn { color: #b7c9c0; cursor: pointer; }
-  .nav-btn.active { color: #2ecc71; font-weight: bold; }
+  .top-tabs { display: flex; gap: 6px; padding: 0 14px 8px; }
+  .t-btn { flex: 1; background: #1b3529; border: 1px solid #2d5a46; color: #b7c9c0; padding: 7px 4px; border-radius: 10px; font-size: 12px; font-weight: bold; text-align: center; cursor: pointer; }
+  .t-btn.active { background: #2ecc71; color: #07130d; border-color: #2ecc71; }
 </style>
 </head>
 <body>
@@ -73,18 +90,47 @@
 
   <div class="alert-bar" id="alertBar">⚠️ طقس الحروز والرقاب • سرعة الرياح: 18 كم/س</div>
 
+  <div class="top-tabs">
+    <div class="t-btn active" onclick="openTab('home',this)">🏠 الرئيسية</div>
+    <div class="t-btn" onclick="openTab('radar',this)">📡 الرادار</div>
+    <div class="t-btn" onclick="openTab('guide',this)">🌱 الإرشاد</div>
+    <div class="t-btn" onclick="openTab('settings',this)">⚙️ الإعدادات</div>
+  </div>
+
   <div id="tab-home" class="tab active">
     <div class="hero">
-      <div class="temp" id="temp">19°C</div>
-      <div class="desc" id="desc">صافي غالباً</div>
-      <div class="minmax" id="minmax">19°C ↑ / 8°C ↓</div>
+      <svg class="hero-bg" viewBox="0 0 400 240" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="sunGlow" cx="80%" cy="18%" r="55%">
+            <stop offset="0%" stop-color="#ffe066" stop-opacity="0.85"/>
+            <stop offset="40%" stop-color="#ffd166" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#1e4d3b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="240" fill="url(#sunGlow)"/>
+        <polygon points="320,40 160,180 230,180" fill="#fff3b0" opacity="0.12"/>
+        <polygon points="320,40 250,180 310,180" fill="#fff3b0" opacity="0.15"/>
+        <path d="M0,165 Q110,130 230,160 T400,145 L400,240 L0,240 Z" fill="#2d6a4f" opacity="0.85"/>
+        <path d="M0,180 Q150,155 290,182 T400,170 L400,240 L0,240 Z" fill="#1b4332"/>
+        <circle cx="55" cy="162" r="16" fill="#40916c"/>
+        <circle cx="72" cy="166" r="13" fill="#2d6a4f"/>
+        <circle cx="145" cy="155" r="14" fill="#52b788" opacity="0.8"/>
+        <circle cx="335" cy="160" r="18" fill="#40916c"/>
+        <circle cx="355" cy="165" r="14" fill="#2d6a4f"/>
+      </svg>
 
-      <div class="ticker-box">
-        <div class="ticker-title">🕌 مواقيت الصلاة</div>
-        <div class="ticker-view">
-          <div class="ticker-track">
-            <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
-            <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
+      <div class="hero-content">
+        <div class="temp" id="temp">19°C</div>
+        <div class="desc" id="desc">صافي غالباً</div>
+        <div class="minmax" id="minmax">19°C ↑ / 8°C ↓</div>
+
+        <div class="ticker-box">
+          <div class="ticker-title">🕌 مواقيت الصلاة</div>
+          <div class="ticker-view">
+            <div class="ticker-track">
+              <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
+              <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
+            </div>
           </div>
         </div>
       </div>
@@ -144,36 +190,3 @@
       <div class="sec-title" style="color:#2ecc71;">⚙️ إعدادات MeteoHrouz</div>
       <div class="card">
         <h4>معلومات المحطة</h4>
-        <p>الموقع: الحروز - معتمدية الرقاب (ولاية سيدي بوزيد)<br>التحديث: تلقائي ومباشر</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="bottom-nav">
-  <div class="nav-btn active" onclick="openTab('home',this)">🏠<br>الرئيسية</div>
-  <div class="nav-btn" onclick="openTab('radar',this)">📡<br>الرادار</div>
-  <div class="nav-btn" onclick="openTab('guide',this)">🌱<br>الإرشاد</div>
-  <div class="nav-btn" onclick="openTab('settings',this)">⚙️<br>الإعدادات</div>
-</div>
-
-<script>
-var lat = "34.859", lon = "9.786";
-var codes = {0:"سماء صافية",1:"صافي غالباً",2:"غائم جزئياً",3:"غائم تماماً",45:"ضباب",51:"رذاذ خفيف",61:"أمطار خفيفة",63:"أمطار متوسطة",80:"زخات مطر",95:"عواصف رعدية"};
-
-function loadAll() {
-  fetch("https://open-meteo.com" + lat + "&longitude=" + lon + "&current_weather=true&hourly=soil_temperature_0cm,et0_fao_evapotranspiration&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto")
-    .then(function(r) { return r.json(); })
-    .then(function(w) {
-      if (w.current_weather) {
-        document.getElementById('temp').innerText = Math.round(w.current_weather.temperature) + '°C';
-        document.getElementById('desc').innerText = codes[w.current_weather.weathercode] || 'صافي غالباً';
-        document.getElementById('alertBar').innerText = '⚠️ طقس الحروز والرقاب • سرعة الرياح: ' + Math.round(w.current_weather.windspeed) + ' كم/س';
-      }
-      if (w.daily && w.daily.temperature_2m_max) {
-        document.getElementById('minmax').innerText = Math.round(w.daily.temperature_2m_max.at(0)) + '°C ↑ / ' + Math.round(w.daily.temperature_2m_min.at(0)) + '°C ↓';
-        var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-        var html = '';
-        for (var i = 0; i < 7; i++) {
-          var d = new Date(w.daily.time.at(i));
-          var name = i === 0 ? 'اليوم' : days.at(d.getDay());
