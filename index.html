@@ -6,13 +6,8 @@
 <title>MeteoHrouz - طقس الحروز</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
-  body {
-    background-color: #0b1611;
-    color: #ffffff;
-    min-height: 100vh;
-  }
+  body { background-color: #0b1611; color: #ffffff; min-height: 100vh; }
 
-  /* الخلفية الكاملة للتطبيق بأشعة الشمس والحقول الخضراء */
   .app {
     max-width: 440px;
     margin: auto;
@@ -20,23 +15,36 @@
     padding-top: 38px;
     padding-bottom: 85px;
     position: relative;
-    background:
-      linear-gradient(180deg, rgba(11, 24, 18, 0.42) 0%, rgba(12, 26, 20, 0.72) 52%, rgba(9, 19, 15, 0.94) 100%),
-      url('https://unsplash.com') center/cover fixed no-repeat,
-      linear-gradient(180deg, #1d4e3e 0%, #2d6a4f 45%, #0d1f17 100%);
+    overflow-x: hidden;
+    background: linear-gradient(180deg, #1b4332 0%, #2d6a4f 38%, #163326 70%, #0b1913 100%);
   }
 
+  /* خلفية أشعة الشمس والحقول والأشجار الخضراء مدمجة بالكامل */
+  .full-scenery {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 440px;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .app-content { position: relative; z-index: 1; }
+
   .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
-  .langs { background: rgba(15, 32, 24, 0.65); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 20px; font-size: 12px; display: flex; gap: 4px; align-items: center; }
-  .langs button { background: none; border: none; color: #d8f3dc; padding: 2px 7px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
+  .langs { background: rgba(15, 32, 24, 0.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.18); padding: 4px 8px; border-radius: 20px; font-size: 12px; display: flex; gap: 4px; align-items: center; }
+  .langs button { background: none; border: none; color: #e2f1ea; padding: 2px 7px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
   .langs button.active { background: #ffffff; color: #0e1c16; }
-  .logo { color: #2ecc71; font-size: 21px; font-weight: bold; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+  .logo { color: #52b788; font-size: 21px; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
 
   .loc-box { text-align: center; padding: 4px 10px; }
   .loc-box select {
-    background: rgba(15, 32, 24, 0.65);
+    background: rgba(15, 32, 24, 0.55);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(46, 204, 113, 0.45);
+    border: 1px solid rgba(82, 183, 136, 0.5);
     border-radius: 20px;
     padding: 5px 14px;
     color: #fff;
@@ -49,7 +57,7 @@
 
   .alert-bar {
     margin: 8px 14px;
-    background: rgba(107, 29, 29, 0.85);
+    background: rgba(107, 29, 29, 0.82);
     backdrop-filter: blur(6px);
     border: 1px solid #b33939;
     padding: 8px 10px;
@@ -61,9 +69,9 @@
   .top-tabs { display: flex; gap: 6px; padding: 4px 14px 8px; }
   .t-btn {
     flex: 1;
-    background: rgba(15, 32, 24, 0.65);
+    background: rgba(15, 32, 24, 0.55);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.18);
     color: #e2f1ea;
     padding: 7px 4px;
     border-radius: 10px;
@@ -74,18 +82,13 @@
   }
   .t-btn.active { background: #2ecc71; color: #07130d; border-color: #2ecc71; }
 
-  /* منطقة الحرارة الرئيسية شفافة لتُظهر أشعة الشمس والشجر خلفها */
-  .hero {
-    margin: 6px 14px 10px;
-    padding: 16px 10px 10px;
-    text-align: center;
-  }
+  .hero { margin: 8px 14px 12px; padding: 18px 10px 10px; text-align: center; }
   .temp { font-size: 68px; font-weight: bold; line-height: 1.05; text-shadow: 0 4px 18px rgba(0,0,0,0.75); }
-  .desc { font-size: 21px; margin: 4px 0; font-weight: bold; color: #6ee7b7; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+  .desc { font-size: 21px; margin: 4px 0; font-weight: bold; color: #95d5b2; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
   .minmax { font-size: 16px; color: #ffffff; margin-bottom: 14px; font-weight: bold; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
 
   .ticker-box {
-    background: rgba(10, 20, 16, 0.82);
+    background: rgba(10, 20, 16, 0.78);
     backdrop-filter: blur(8px);
     border: 1px solid #2ecc71;
     border-radius: 10px;
@@ -102,22 +105,21 @@
   .ticker-item b { color: #6ee7b7; }
   @keyframes moveRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
 
-  /* البطاقات الزجاجية الشفافة فوق الخلفية */
   .glass-panel {
     margin: 0 14px;
-    background: rgba(13, 27, 21, 0.76);
+    background: rgba(11, 24, 18, 0.68);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 18px;
     padding: 14px;
   }
   .sec-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #6ee7b7; }
   .grid2 { display: flex; gap: 10px; }
-  .pill { flex: 1; background: rgba(255,255,255,0.07); padding: 10px 12px; border-radius: 12px; display: flex; justify-content: space-between; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
+  .pill { flex: 1; background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 12px; display: flex; justify-content: space-between; font-size: 13px; border: 1px solid rgba(255,255,255,0.12); }
   .guide-row { display: flex; gap: 10px; }
-  .card { background: rgba(255,255,255,0.07); padding: 10px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; line-height: 1.45; border: 1px solid rgba(255,255,255,0.1); }
+  .card { background: rgba(255,255,255,0.08); padding: 10px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; line-height: 1.45; border: 1px solid rgba(255,255,255,0.12); }
   .card h4 { color: #6ee7b7; font-size: 14px; margin-bottom: 3px; }
-  .cam-card { flex: 1; background: rgba(46, 204, 113, 0.15); border: 1px solid #2ecc71; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
+  .cam-card { flex: 1; background: rgba(46, 204, 113, 0.16); border: 1px solid #2ecc71; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
   .tab { display: none; }
   .tab.active { display: block; }
 </style>
@@ -125,114 +127,107 @@
 <body>
 
 <div class="app">
-  <div class="top-bar">
-    <div class="langs">
-      <button class="active" onclick="setLang('ar',this)">AR</button>
-      <button onclick="setLang('tn',this)">تونسي</button>
-      <button onclick="setLang('fr',this)">FR</button>
-      <button onclick="setLang('en',this)">EN</button>
+  <!-- مشهد أشعة الشمس والتلال وأشجار الزيتون على كامل الخلفية -->
+  <svg class="full-scenery" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#173832"/>
+        <stop offset="35%" stop-color="#285949"/>
+        <stop offset="65%" stop-color="#456b47"/>
+        <stop offset="100%" stop-color="#0d1e16"/>
+      </linearGradient>
+      <radialGradient id="sunBurst" cx="76%" cy="32%" r="55%">
+        <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.9"/>
+        <stop offset="22%" stop-color="#ffd166" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#e09f3e" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#1b4332" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <rect width="400" height="800" fill="url(#skyGrad)"/>
+    <rect width="400" height="800" fill="url(#sunBurst)"/>
+
+    <!-- قرص الشمس وأشعتها المائلة فوق الحقول -->
+    <circle cx="305" cy="255" r="24" fill="#fff3b0" opacity="0.75"/>
+    <polygon points="305,255 40,560 150,560" fill="#ffe066" opacity="0.13"/>
+    <polygon points="305,255 175,560 265,560" fill="#ffe066" opacity="0.17"/>
+    <polygon points="305,255 290,560 390,560" fill="#ffe066" opacity="0.12"/>
+
+    <!-- التلال البعيدة -->
+    <path d="M0,430 Q120,385 250,420 T400,395 L400,800 L0,800 Z" fill="#244c3a" opacity="0.8"/>
+    <!-- الحقول الوسطى -->
+    <path d="M0,485 Q160,445 310,490 T400,470 L400,800 L0,800 Z" fill="#1b3d2e" opacity="0.92"/>
+    <!-- التل الأمامي الداكن -->
+    <path d="M0,555 Q140,520 280,565 T400,545 L400,800 L0,800 Z" fill="#11261d"/>
+
+    <!-- أشجار الزيتون الخضراء الموزعة على التلال -->
+    <g fill="#386641" opacity="0.9">
+      <circle cx="45" cy="480" r="20"/>
+      <circle cx="66" cy="486" r="16"/>
+      <circle cx="120" cy="472" r="15"/>
+      <circle cx="215" cy="468" r="18"/>
+      <circle cx="235" cy="474" r="14"/>
+      <circle cx="340" cy="465" r="22"/>
+      <circle cx="365" cy="472" r="17"/>
+    </g>
+    <g fill="#2d5a36">
+      <circle cx="85" cy="542" r="24"/>
+      <circle cx="112" cy="548" r="19"/>
+      <circle cx="285" cy="548" r="23"/>
+      <circle cx="315" cy="554" r="18"/>
+    </g>
+  </svg>
+
+  <div class="app-content">
+    <div class="top-bar">
+      <div class="langs">
+        <button class="active" onclick="setLang('ar',this)">AR</button>
+        <button onclick="setLang('tn',this)">تونسي</button>
+        <button onclick="setLang('fr',this)">FR</button>
+        <button onclick="setLang('en',this)">EN</button>
+      </div>
+      <div class="logo">MeteoHrouz</div>
     </div>
-    <div class="logo">MeteoHrouz</div>
-  </div>
 
-  <div class="loc-box">
-    <select id="locSelect" onchange="changeLoc()">
-      <option value="34.859,9.786">منطقة الحروز - الرقاب ⌄</option>
-      <option value="34.867,9.783">معتمدية الرقاب - سيدي بوزيد ⌄</option>
-      <option value="35.038,9.485">سيدي بوزيد المدينة ⌄</option>
-      <option value="34.604,9.606">معتمدية المكناسي ⌄</option>
-    </select>
-  </div>
+    <div class="loc-box">
+      <select id="locSelect" onchange="changeLoc()">
+        <option value="34.859,9.786">منطقة الحروز - الرقاب ⌄</option>
+        <option value="34.867,9.783">معتمدية الرقاب - سيدي بوزيد ⌄</option>
+        <option value="35.038,9.485">سيدي بوزيد المدينة ⌄</option>
+        <option value="34.604,9.606">معتمدية المكناسي ⌄</option>
+      </select>
+    </div>
 
-  <div class="alert-bar" id="alertBar">⚠️ طقس الحروز والرقاب • سرعة الرياح: 18 كم/س</div>
+    <div class="alert-bar" id="alertBar">⚠️ طقس الحروز والرقاب • سرعة الرياح: 18 كم/س</div>
 
-  <div class="top-tabs">
-    <div class="t-btn active" onclick="openTab('home',this)">🏠 الرئيسية</div>
-    <div class="t-btn" onclick="openTab('radar',this)">📡 الرادار</div>
-    <div class="t-btn" onclick="openTab('guide',this)">🌱 الإرشاد</div>
-    <div class="t-btn" onclick="openTab('settings',this)">⚙️ الإعدادات</div>
-  </div>
+    <div class="top-tabs">
+      <div class="t-btn active" onclick="openTab('home',this)">🏠 الرئيسية</div>
+      <div class="t-btn" onclick="openTab('radar',this)">📡 الرادار</div>
+      <div class="t-btn" onclick="openTab('guide',this)">🌱 الإرشاد</div>
+      <div class="t-btn" onclick="openTab('settings',this)">⚙️ الإعدادات</div>
+    </div>
 
-  <div id="tab-home" class="tab active">
-    <div class="hero">
-      <div class="temp" id="temp">19°C</div>
-      <div class="desc" id="desc">صافي غالباً</div>
-      <div class="minmax" id="minmax">19°C ↑ / 8°C ↓</div>
+    <div id="tab-home" class="tab active">
+      <div class="hero">
+        <div class="temp" id="temp">19°C</div>
+        <div class="desc" id="desc">صافي غالباً</div>
+        <div class="minmax" id="minmax">19°C ↑ / 8°C ↓</div>
 
-      <div class="ticker-box">
-        <div class="ticker-title">🕌 مواقيت الصلاة</div>
-        <div class="ticker-view">
-          <div class="ticker-track">
-            <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
-            <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
+        <div class="ticker-box">
+          <div class="ticker-title">🕌 مواقيت الصلاة</div>
+          <div class="ticker-view">
+            <div class="ticker-track">
+              <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
+              <div class="ticker-item p-text">الفجر <b>05:32</b> ◆ الشروق <b>07:01</b> ◆ الظهر <b>12:15</b> ◆ العصر <b>14:52</b> ◆ المغرب <b>17:12</b> ◆ العشاء <b>18:38</b></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="glass-panel">
-      <div class="sec-title" id="lblField">📈 حالة الحقل والمناخ اليوم</div>
-      <div class="grid2">
-        <div class="pill"><span>حرارة التربة (0 سم):</span><b id="soil">17°</b></div>
-        <div class="pill"><span>البخر المرجعي (ET0):</span><b id="et0">0.3</b></div>
-      </div>
-
-      <div class="sec-title" style="margin-top:14px;" id="lblGuide">🌱 إرشاد فلاحي ذكي</div>
-      <div class="guide-row">
-        <div style="flex:1.6;">
-          <div class="card">
-            <h4>🫒 الأشجار المثمرة والزيتون</h4>
-            <p>مراقبة رطوبة التربة وتنظيم السقي التكميلي لأشجار الزيتون.</p>
-          </div>
-          <div class="card">
-            <h4>🍅 الخضروات والري</h4>
-            <p>تعديل كمية الري حسب معدل البخر المرجعي اليومي.</p>
-          </div>
+      <div class="glass-panel">
+        <div class="sec-title" id="lblField">📈 حالة الحقل والمناخ اليوم</div>
+        <div class="grid2">
+          <div class="pill"><span>حرارة التربة (0 سم):</span><b id="soil">17°</b></div>
+          <div class="pill"><span>البخر المرجعي (ET0):</span><b id="et0">0.3</b></div>
         </div>
-        <div class="cam-card" onclick="document.getElementById('cam').click()">
-          <div style="font-size:34px;margin-bottom:6px;">📷</div>
-          <span>كاميرا الإرشاد<br>الفلاحي الذكية</span>
-          <input type="file" id="cam" accept="image/*" capture="environment" style="display:none" onchange="showPhoto(this)">
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <div id="tab-radar" class="tab">
-    <div class="glass-panel">
-      <div class="sec-title">📡 رادار السحب وتوقعات الأسبوع</div>
-      <iframe width="100%" height="230" style="border-radius:12px;border:1px solid #2ecc71;margin-bottom:12px;"
-        src="https://windy.com">
-      </iframe>
-      <div id="weekList"></div>
-    </div>
-  </div>
-
-  <div id="tab-guide" class="tab">
-    <div class="glass-panel">
-      <div class="sec-title">🌾 نشرة الفلاح في الحروز والرقاب</div>
-      <div class="card">
-        <h4>توصيات السقي والوقاية</h4>
-        <p>تعتمد التوصيات على قياس البخر المرجعي وحرارة التربة في الحروز لتوفير مياه الري.</p>
-      </div>
-      <div id="photoBox" style="margin-top:10px;"></div>
-    </div>
-  </div>
-
-  <div id="tab-settings" class="tab">
-    <div class="glass-panel">
-      <div class="sec-title">⚙️ إعدادات MeteoHrouz</div>
-      <div class="card">
-        <h4>معلومات المحطة</h4>
-        <p>الموقع: الحروز - معتمدية الرقاب (ولاية سيدي بوزيد)<br>الإصدار: v2.0 • التحديث: تلقائي ومباشر</p>
-      </div>
-      <div class="card">
-        <h4>تنبيهات الطقس والصلاة</h4>
-        <p>✅ تنبيهات الرياح والأمطار مفعلة<br>✅ مواقيت الصلاة حسب توقيت تونس</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-var lat = "34.859", lon = "9.786";
