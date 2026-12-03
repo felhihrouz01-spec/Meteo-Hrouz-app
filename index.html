@@ -1,9 +1,115 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://github.io">
-  <script>window.location.replace("https://github.io");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeteoHrouz | الطقس، الرادار الشامل والإرشاد الفلاحي</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{color:#fff;min-height:100vh;padding-bottom:85px;overflow-x:hidden;background-color:#153b20;background-image:radial-gradient(circle at 82% 8%,rgba(255,240,130,0.78) 0%,rgba(255,193,7,0.25) 25%,transparent 55%),repeating-conic-gradient(from 0deg at 82% 8%,rgba(255,245,157,0.14) 0deg 8deg,transparent 8deg 20deg),linear-gradient(180deg,rgba(18,52,26,0.22) 0%,rgba(15,45,22,0.36) 55%,rgba(10,32,16,0.68) 100%),url('https://unsplash.com');background-size:cover;background-position:center top;background-attachment:fixed}
+.page{display:none}.page.active{display:block}
+.hero{padding:14px 16px 10px;text-align:center}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo{font-size:1.55rem;font-weight:900;color:#ffe066;text-shadow:0 2px 10px rgba(0,0,0,0.85)}
+.badge-pro{background:rgba(46,204,113,0.25);border:1px solid #2ecc71;color:#fff;padding:3px 10px;border-radius:20px;font-size:0.78rem;font-weight:800}
+select{background:rgba(0,0,0,0.48);color:#fff;border:1px solid rgba(255,224,102,0.5);border-radius:12px;padding:6px 14px;font-size:1rem;font-weight:800;margin-bottom:10px;outline:none;max-width:100%}
+select option{background:#133822}
+.alert{background:rgba(153,27,27,0.88);border:1px solid #fca5a5;border-radius:12px;padding:7px;font-size:0.84rem;font-weight:700;overflow:hidden;white-space:nowrap;margin-bottom:12px}
+.alert div{display:inline-block;padding-left:100%;animation:tickerMove 18s linear infinite}
+.temp{font-size:4.4rem;font-weight:900;line-height:1;direction:ltr;text-shadow:0 4px 18px rgba(0,0,0,0.85)}
+.desc{font-size:1.3rem;font-weight:800;margin-top:4px;color:#fef08a;text-shadow:0 2px 10px rgba(0,0,0,0.85)}
+.range{font-size:1rem;color:#fff;margin-top:2px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.85)}
+.sun-times{display:inline-flex;gap:14px;background:rgba(0,0,0,0.45);padding:5px 14px;border-radius:20px;font-size:0.85rem;font-weight:700;margin:8px 0 12px;border:1px solid rgba(255,224,102,0.5)}
+.p-badge{background:#fff;color:#b91c1c;font-size:0.82rem;font-weight:900;padding:2px 14px;border-radius:12px;display:inline-block;position:relative;z-index:2;margin-bottom:-10px}
+.p-bar{background:linear-gradient(90deg,#991b1b,#dc2626,#991b1b);color:#ffffff;border:1px solid rgba(255,255,255,0.6);border-radius:12px;padding:13px 0 9px;font-size:0.88rem;font-weight:800;overflow:hidden;white-space:nowrap;box-shadow:0 4px 15px rgba(0,0,0,0.4)}
+.p-bar div{display:inline-block;padding-left:100%;animation:tickerMove 20s linear infinite}
+@keyframes tickerMove{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.box{padding:8px 16px;max-width:650px;margin:auto}
+h3{font-size:1.12rem;margin:10px 0 8px;text-shadow:0 2px 8px rgba(0,0,0,0.9)}
+.week-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.day-card{min-width:84px;background:rgba(12,38,20,0.52);border:1px solid rgba(255,255,255,0.35);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer}
+.day-card.active{border:2px solid #ffe066;background:rgba(25,75,40,0.78)}
+.day-name{font-size:0.85rem;font-weight:800;color:#ffe066}
+.day-icon{font-size:1.6rem;margin:4px 0}
+.day-temp{font-size:0.85rem;font-weight:800;direction:ltr}
+.day-rain{font-size:0.72rem;color:#bae6fd;margin-top:2px;font-weight:700}
+.day-details-box{background:rgba(12,38,20,0.55);border:1px solid rgba(255,224,102,0.5);border-radius:14px;padding:10px 12px;margin-bottom:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:0.82rem}
+.day-details-box div span{display:block;color:#e2f5e9;font-size:0.75rem}
+.day-details-box div b{color:#ffe066;font-size:0.95rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{background:rgba(12,38,20,0.52);border:1px solid rgba(255,255,255,0.3);border-radius:14px;padding:11px;text-align:center;font-size:0.88rem;font-weight:700}
+.card span{color:#ffe066;font-size:1.05rem;font-weight:900}
+.radar-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.layer-btn{background:rgba(12,38,20,0.75);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:10px 8px;border-radius:12px;font-weight:800;font-size:0.88rem;cursor:pointer}
+.layer-btn.active{background:#ffe066;color:#0f2419;border-color:#fff}
+.radar-frame-wrap{border-radius:16px;overflow:hidden;border:2px solid #ffe066;background:#0b1c13;height:420px}
+.radar-frame-wrap iframe{width:100%;height:100%;border:none}
+.guide-card{background:rgba(12,38,20,0.62);border:1px solid rgba(255,255,255,0.3);border-radius:16px;padding:14px;margin-bottom:12px}
+.guide-card h4{color:#ffe066;font-size:1rem;margin-bottom:6px}
+.guide-card p{font-size:0.86rem;line-height:1.6;color:#f0fdf4}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,30,16,0.95);border-top:1px solid rgba(255,224,102,0.45);display:flex;justify-content:space-around;padding:8px 0;z-index:100}
+.nav button{background:none;border:none;color:#d0e8dc;font-size:0.8rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 12px}
+.nav button.act{color:#ffe066}
+</style>
 </head>
-<body></body>
-</html>
+<body>
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="top-bar"><div class="logo">☀️ MeteoHrouz</div><div class="badge-pro">الرقاب • سيدي بوزيد</div></div>
+    <select id="city" onchange="getWeather()">
+      <option value="34.859,9.786">معتمدية الرقاب - ولاية سيدي بوزيد ⌄</option>
+      <option value="34.880,9.810">منطقة الحروز - الرقاب (سيدي بوزيد) ⌄</option>
+      <option value="34.835,9.825">الرضاع الشرقية - الرقاب ⌄</option>
+      <option value="34.810,9.720">السعيدة - الرقاب ⌄</option>
+      <option value="34.910,9.750">أولاد عيوني - الرقاب ⌄</option>
+    </select>
+    <div class="alert"><div>⚠️ تنبيه فلاحي: يرجى مراقبة رطوبة التربة وسرعة الرياح قبل الرش • رصد نشاط زلزالي: مستقر حالياً (0.0)</div></div>
+    <div class="temp" id="t-now">20°C</div>
+    <div class="desc" id="t-desc">مشمس مع أشعة دافئة</div>
+    <div class="range" id="t-mm">21°C ↑ / 12°C ↓</div>
+    <div class="sun-times"><span>🌅 الشروق: <b id="sun-rise">07:10</b></span><span>|</span><span>🌇 الغروب: <b id="sun-set">17:11</b></span></div>
+    <div><div class="p-badge">مواقيت الصلاة - الرقاب</div><div class="p-bar"><div id="p-txt">🕌 الفجر 05:39 • الشروق 07:10 • الظهر 12:18 • العصر 14:52 • المغرب 17:11 • العشاء 18:38</div></div></div>
+  </div>
+  <div class="box">
+    <h3>📅 توقعات طقس الأسبوع</h3>
+    <div class="week-scroll" id="week-list"></div>
+    <div class="day-details-box"><div><span>💨 سرعة الرياح</span><b id="d-wind">14 كم/س</b></div><div><span>💧 نسبة الرطوبة</span><b id="d-hum">55%</b></div><div><span>🌧️ كمية الأمطار</span><b id="d-rain">0 مم (10%)</b></div></div>
+    <h3>حالة الحقل والمناخ اليوم</h3>
+    <div class="grid2"><div class="card">حرارة التربة (0 سم): <span id="soil">22°</span></div><div class="card">البخر المرجعي (ET0): <span id="et0">0.3</span></div></div>
+  </div>
+</div>
+<div id="page-radar" class="page">
+  <div class="box" style="padding-top:16px">
+    <h3 style="text-align:center;color:#ffe066;font-size:1.3rem">📡 رادار الطقس المباشر (Windy)</h3>
+    <div class="radar-controls">
+      <button class="layer-btn active" onclick="setWindy('rain', this)">🌧️ المطر والسحب</button>
+      <button class="layer-btn" onclick="setWindy('temp', this)">🌡️ درجات الحرارة</button>
+      <button class="layer-btn" onclick="setWindy('wind', this)">💨 سرعة الرياح</button>
+      <button class="layer-btn" onclick="setWindy('sst', this)">🌊 حرارة البحر</button>
+    </div>
+    <div class="radar-frame-wrap"><iframe id="windy-iframe" src="https://windy.com"></iframe></div>
+  </div>
+</div>
+<div id="page-guide" class="page">
+  <div class="box" style="padding-top:16px">
+    <h3 style="text-align:center;color:#ffe066;font-size:1.3rem">🌿 الإرشاد الفلاحي الشامل</h3>
+    <div class="guide-card"><h4>🫒 الأشجار المثمرة والزيتون</h4><p>• <b>الزيتون:</b> التقليم الخفيف لتهوية قلب الشجرة والرش الوقائي بمحلول النحاس.<br>• <b>اللوز والخوخ:</b> إضافة السماد العضوي المتحلل حول حوض الشجرة.</p></div>
+    <div class="guide-card"><h4>🥬 الخضروات والري الذكي</h4><p>• <b>البيوت المحمية:</b> تهوية البيوت نهاراً لتقليل الرطوبة وإغلاقها قبل الغروب.</p></div>
+  </div>
+</div>
+<div id="page-settings" class="page">
+  <div class="box" style="padding-top:16px">
+    <h3 style="text-align:center;color:#ffe066;font-size:1.3rem">⚙️ إعدادات MeteoHrouz</h3>
+    <div class="guide-card"><h4>📍 معتمدية الرقاب - ولاية سيدي بوزيد</h4><p>تحديث مباشر للطقس والرادار ومواقيت الصلاة على مدار 24 ساعة.</p></div>
+  </div>
+</div>
+<div class="nav">
+  <button class="act" onclick="switchPage('home', this)"><span>🏠</span><span>الرئيسية</span></button>
+  <button onclick="switchPage('radar', this)"><span>📡</span><span>الرادار</span></button>
+  <button onclick="switchPage('guide', this)"><span>🌿</span><span>الإرشاد</span></button>
+  <button onclick="switchPage('settings', this)"><span>⚙️</span><span>الإعدادات</span></button>
+</div>
+<script>
+let weekData=[];const daysAr=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
